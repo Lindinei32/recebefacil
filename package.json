@@ -1,7 +1,14 @@
-package.json
-.gitignore
-postcss.config.mjs
-app/globals.css
-app/layout.tsx
-app/page.tsx
-app/inicio/page.tsx
+{
+  "name": "recebefacil",
+  "private": true,
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "dependencies": { "next": "16.5.3", "react": "19.3.1", "react-dom": "19.3.1" },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}
