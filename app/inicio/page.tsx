@@ -23,6 +23,7 @@ const falta = (e: Emprestimo) =>
     soma(e.pagamentos.filter((p) => p.tipo === "parcela").map((p) => p.valor)));
 
 const relevo = "border border-white/5 bg-linear-to-br from-[#373c47] to-[#262a31] shadow-[12px_14px_28px_rgba(0,0,0,0.6),-8px_-8px_20px_rgba(255,255,255,0.07),inset_1px_1px_1px_rgba(255,255,255,0.1)]";
+const titulo = "text-lg font-bold text-white";
 
 const menu = [
   { nome: "Início", icone: "M3 11l9-8 9 8v10h-6v-6H9v6H3z" },
@@ -40,13 +41,12 @@ function Icone({ d }: { d: string }) {
   );
 }
 
-function Card(p: { titulo: string; legenda: string; valor: number; total: number; parte: number; cor: string }) {
+function Card(p: { nome: string; legenda: string; valor: number; parte: number; cor: string }) {
   return (
     <section className={`flex items-center justify-between gap-2 rounded-[28px] p-5 ${relevo}`}>
       <div>
-        <p className="text-gray-400">{p.titulo}</p>
-        <p className="my-2 text-[28px] font-bold">{reais(p.valor)}</p>
-        <p className="text-sm text-gray-400">{p.parte}% de {reais(p.total)}</p>
+        <p className={titulo}>{p.nome}</p>
+        <p className="mt-2 text-[28px] font-bold">{reais(p.valor)}</p>
       </div>
       <div className="relative h-24 w-24 shrink-0">
         <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" style={{ filter: `drop-shadow(0 0 8px ${p.cor})` }}>
@@ -56,7 +56,7 @@ function Card(p: { titulo: string; legenda: string; valor: number; total: number
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-xl font-bold">{p.parte}%</span>
-          <span className="text-[11px] text-gray-400">{p.legenda}</span>
+          <span className="text-[11px] text-gray-200">{p.legenda}</span>
         </div>
       </div>
     </section>
@@ -123,26 +123,26 @@ export default function Inicio() {
           </button>
         </header>
 
-        <Card titulo="A receber" legenda="a receber" valor={aReceber} total={total} parte={total ? 100 - parte : 0} cor="#ff7a3d" />
-        <Card titulo="Recebido" legenda="recebido" valor={recebido} total={total} parte={parte} cor="#1ed96b" />
+        <Card nome="A receber" legenda="a receber" valor={aReceber} parte={total ? 100 - parte : 0} cor="#ff7a3d" />
+        <Card nome="Recebido" legenda="recebido" valor={recebido} parte={parte} cor="#1ed96b" />
 
         <div className="grid grid-cols-2 gap-5">
           <section className={`rounded-3xl p-5 ${relevo}`}>
-            <p className="text-gray-400">Vencem amanhã</p>
+            <p className={titulo}>Vencem amanhã</p>
             <p className="text-3xl font-bold text-[#ffc266]">{abertos.filter((e) => e.proximo_vencimento === amanha).length}</p>
           </section>
           <section className={`rounded-3xl p-5 ${relevo}`}>
-            <p className="text-gray-400">Em atraso</p>
+            <p className={titulo}>Em atraso</p>
             <p className="text-3xl font-bold text-[#ff8a8a]">{abertos.filter((e) => e.proximo_vencimento < hoje).length}</p>
           </section>
         </div>
 
-        <h2 className="text-[23px] text-gray-400">Próximos vencimentos</h2>
+        <h2 className="text-[23px] font-bold text-white">Próximos vencimentos</h2>
         {abertos.map((e) => (
           <div key={e.id} className={`flex items-center justify-between rounded-2xl p-4 ${relevo}`}>
             <div>
               <p className="font-bold">{e.clientes.nome}</p>
-              <p className={`text-sm ${e.proximo_vencimento < hoje ? "text-[#ff8a8a]" : "text-gray-400"}`}>
+              <p className={`text-sm ${e.proximo_vencimento < hoje ? "text-[#ff8a8a]" : "text-gray-300"}`}>
                 {e.proximo_vencimento.split("-").reverse().join("/")}
                 {e.proximo_vencimento < hoje && " · em atraso"}
               </p>
@@ -158,7 +158,7 @@ export default function Inicio() {
             onClick={() => item.nome !== "Início" && alert("Esta tela vem em uma próxima etapa.")}
             className={`flex flex-1 flex-col items-center gap-1 rounded-3xl py-3 text-[11px] font-bold ${
               item.nome === "Início" ? "text-[#ff8a5c] shadow-[inset_4px_4px_10px_rgba(0,0,0,0.5)]"
-              : item.nome === "Novo" ? "text-[#ff8a5c]" : "text-gray-400"}`}>
+              : item.nome === "Novo" ? "text-[#ff8a5c]" : "text-gray-200"}`}>
             <Icone d={item.icone} />
             {item.nome}
           </button>
