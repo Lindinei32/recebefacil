@@ -22,11 +22,11 @@ const falta = (e: Emprestimo) =>
   Math.max(0, e.parcelas * e.valor_parcela -
     soma(e.pagamentos.filter((p) => p.tipo === "parcela").map((p) => p.valor)));
 
-const relevo = "bg-[#2c3038] shadow-[8px_8px_20px_rgba(0,0,0,0.35),-6px_-6px_16px_rgba(255,255,255,0.045)]";
+const relevo = "border border-white/5 bg-linear-to-br from-[#373c47] to-[#262a31] shadow-[12px_14px_28px_rgba(0,0,0,0.6),-8px_-8px_20px_rgba(255,255,255,0.07),inset_1px_1px_1px_rgba(255,255,255,0.1)]";
 
 const menu = [
   { nome: "Início", icone: "M3 11l9-8 9 8v10h-6v-6H9v6H3z" },
-  { nome: "A receber", icone: "M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-2a5 5 0 015-5h4a5 5 0 015 5v2M16 3a4 4 0 010 8M22 21v-2a5 5 0 00-4-5" },
+  { nome: "A receber", icone: "M12 11a4 4 0 100-8 4 4 0 000 8zM4 21v-2a5 5 0 015-5h6a5 5 0 015 5v2" },
   { nome: "Novo", icone: "M12 5v14M5 12h14" },
   { nome: "Despesas", icone: "M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6" },
   { nome: "Empréstimos", icone: "M12 22a10 10 0 100-20 10 10 0 000 20zM15 9c-1-2-6-2-6 .5s6 1.500 6 4-5 3-6 1M12 6v12" },
@@ -50,7 +50,7 @@ function Card(p: { titulo: string; legenda: string; valor: number; total: number
       </div>
       <div className="relative h-24 w-24 shrink-0">
         <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" style={{ filter: `drop-shadow(0 0 8px ${p.cor})` }}>
-          <circle cx="50" cy="50" r="42" fill="none" stroke="#22252b" strokeWidth="9" />
+          <circle cx="50" cy="50" r="42" fill="none" stroke="#1d2025" strokeWidth="9" />
           <circle cx="50" cy="50" r="42" fill="none" stroke={p.cor} strokeWidth="9" strokeLinecap="round"
             pathLength="100" strokeDasharray={`${p.parte} 100`} />
         </svg>
@@ -112,7 +112,7 @@ export default function Inicio() {
 
   return (
     <div className={`${fonte.className} min-h-dvh bg-[#2c3038]`}>
-      <main className="mx-auto flex max-w-md flex-col gap-5 p-5 pb-32">
+      <main className="mx-auto flex max-w-md flex-col gap-6 p-5 pb-32">
         <header className="flex items-center justify-between gap-3">
           <div>
             <p className="text-lg font-bold">{data}</p>
@@ -157,7 +157,7 @@ export default function Inicio() {
           <button key={item.nome} type="button"
             onClick={() => item.nome !== "Início" && alert("Esta tela vem em uma próxima etapa.")}
             className={`flex flex-1 flex-col items-center gap-1 rounded-3xl py-3 text-[11px] font-bold ${
-              item.nome === "Início" ? "text-[#ff8a5c] shadow-[inset_4px_4px_10px_rgba(0,0,0,0.4)]"
+              item.nome === "Início" ? "text-[#ff8a5c] shadow-[inset_4px_4px_10px_rgba(0,0,0,0.5)]"
               : item.nome === "Novo" ? "text-[#ff8a5c]" : "text-gray-400"}`}>
             <Icone d={item.icone} />
             {item.nome}
