@@ -1,15 +1,43 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { supabase } from "../lib/supabase";
 
 export default function Login() {
   const router = useRouter();
+  const [erro, setErro] = useState("");
+  const [entrando, setEntrando] = useState(false);
 
-  // Dados fictícios: qualquer nome e senha entram
-  function entrar(evento: React.FormEvent<HTMLFormElement>) {
+  async function entrar(evento: React.FormEvent<HTMLFormElement>) {
     evento.preventDefault();
-    const nome = new FormData(evento.currentTarget).get("nome");
-    sessionStorage.setItem("nome", String(nome).trim());
+    const dados = new FormData(evento.currentTarget);
+    const nome = String(dados.get("nome")).trim();
+    const senha = String(dados.get("senha"));
+    setErro("");
+    setEntrando(true);
+
+    // O Supabase exige e-mail: o app completa por trás
+    const { error } = await supabase.auth.signInWithPassword({
+      email: `${nome.toLowerCase()}@example.com`,
+      password: senha,
+    });
+
+    if (error) {
+      setErro(error.status === 400 ? "Usuário Não Autorizado" : "Sem conexão. Tente novamente.");
+      setEntrando(false);
+      return;
+    }
+
+    const { data: admin } = await supabase.rpc("eh_admin");
+    if (!admin) {
+      await supabase.auth.signOut();
+      setErro("Usuário Não Autorizado");
+      setEntrando(false);
+      return;
+    }
+
+    sessionStorage.setItem("nome", nome);
     router.push("/inicio");
   }
 
@@ -32,7 +60,10 @@ export default function Login() {
           Senha
           <input name="senha" type="password" className="campo" placeholder="Sua senha" autoComplete="current-password" required />
         </label>
-        <button type="submit" className="botao botao-laranja mt-2">Entrar</button>
+        {erro && <p role="alert" className="text-center text-sm font-bold text-red-400">{erro}</p>}
+        <button type="submit" disabled={entrando} className="botao botao-laranja mt-2">
+          {entrando ? "Entrando..." : "Entrar"}
+        </button>
       </form>
 
       <button type="button" className="botao botao-escuro" onClick={() => alert("A simulação vem em uma próxima etapa.")}>
