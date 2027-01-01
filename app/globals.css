@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+body {
+  min-height: 100dvh;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  background:
+    radial-gradient(520px 380px at 50% -60px, rgba(255, 96, 32, 0.42), transparent 70%),
+    #262a31;
+}
+
+.campo {
+  width: 100%;
+  height: 56px;
+  padding: 0 22px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 122, 60, 0.35);
+  background: #262a31;
+  box-shadow: inset 4px 4px 10px #191b20, inset -4px -4px 10px #343942;
+  outline: none;
+}
+.campo:focus { border-color: #ff7a33; }
+
+.botao {
+  width: 100%;
+  height: 58px;
+  border-radius: 29px;
+  font-weight: 700;
+}
+.botao-laranja {
+  color: #1d0d05;
+  background: linear-gradient(180deg, #ff8a3d, #ff4d14);
+  box-shadow: 0 10px 30px rgba(255, 90, 30, 0.55);
+}
+.botao-escuro {
+  border: 1px solid rgba(255, 122, 60, 0.45);
+  background: #2a2e35;
+  box-shadow: 8px 8px 18px #1b1e23, -6px -6px 16px #3a3f48;
+}
