@@ -22,6 +22,13 @@ const falta = (e: Emprestimo) =>
   Math.max(0, e.parcelas * e.valor_parcela -
     soma(e.pagamentos.filter((p) => p.tipo === "parcela").map((p) => p.valor)));
 
+// Regra das etiquetas (ajustar aqui se precisar)
+function situacao(e: Emprestimo, hoje: string) {
+  if (e.proximo_vencimento < hoje) return { texto: "Atrasado", cor: "bg-red-500/15 text-[#ff8a8a]" };
+  if (e.pagamentos.some((p) => p.tipo === "parcela")) return { texto: "Em dia", cor: "bg-green-500/15 text-[#4ee38a]" };
+  return { texto: "A vencer", cor: "bg-yellow-500/15 text-[#ffc266]" };
+}
+
 const relevo = "border border-white/5 bg-linear-to-br from-[#373c47] to-[#262a31] shadow-[8px_10px_20px_rgba(0,0,0,0.5),-5px_-5px_14px_rgba(255,255,255,0.05),inset_1px_1px_1px_rgba(255,255,255,0.08)]";
 const titulo = "text-sm font-semibold text-gray-100";
 
@@ -111,3 +118,36 @@ export default function Inicio() {
   const abertos = lista.filter((e) => falta(e) > 0);
 
   return (
+    <div className={`${fonte.className} min-h-dvh bg-[#2c3038]`}>
+      <main className="mx-auto flex max-w-md flex-col gap-4 p-5 pb-28">
+        <header className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-semibold text-gray-300">{data}</p>
+            <h1 className="mt-2 text-2xl font-semibold">Olá, <span className="capitalize">{nome}</span></h1>
+          </div>
+          <button type="button" onClick={sair} aria-label="Sair" className={`rounded-full p-3 ${relevo}`}>
+            <Icone d="M9 4H4v16h5M15 8l4 4-4 4M19 12H9" />
+          </button>
+        </header>
+
+        <Card nome="A receber" legenda="a receber" valor={aReceber} parte={total ? 100 - parte : 0} cor="#ff7a3d" />
+        <Card nome="Recebido" legenda="recebido" valor={recebido} parte={parte} cor="#1ed96b" />
+
+        <div className="grid grid-cols-2 gap-4">
+          <section className={`rounded-2xl p-4 ${relevo}`}>
+            <p className={titulo}>Vencem amanhã</p>
+            <p className="mt-1 text-2xl font-semibold text-[#ffc266]">{abertos.filter((e) => e.proximo_vencimento === amanha).length}</p>
+          </section>
+          <section className={`rounded-2xl p-4 ${relevo}`}>
+            <p className={titulo}>Em atraso</p>
+            <p className="mt-1 text-2xl font-semibold text-[#ff8a8a]">{abertos.filter((e) => e.proximo_vencimento < hoje).length}</p>
+          </section>
+        </div>
+
+        <h2 className="mt-1 text-base font-semibold text-gray-100">Próximos vencimentos</h2>
+        {abertos.map((e) => {
+          const s = situacao(e, hoje);
+          return (
+            <div key={e.id} className={`flex items-center justify-between rounded-2xl p-4 ${relevo}`}>
+              <div>
+                <p className="text-sm font-semibold">{e.clientes.nome}
