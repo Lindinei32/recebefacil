@@ -25,12 +25,12 @@ const falta = (e: Emprestimo) =>
 // Regra das etiquetas (ajustar aqui se precisar)
 function situacao(e: Emprestimo, hoje: string) {
   if (e.proximo_vencimento < hoje) return { texto: "Atrasado", cor: "bg-red-500/15 text-[#ff8a8a]" };
-  if (e.pagamentos.some((p) => p.tipo === "parcela")) return { texto: "Em dia", cor: "bg-green-500/15 text-[#4ee38a]" };
+  if (e.pagamentos.some((p) => p.tipo === "parcela")) return { texto: "Em dia", cor: "bg-[#20D68A]/15 text-[#20D68A]" };
   return { texto: "A vencer", cor: "bg-yellow-500/15 text-[#ffc266]" };
 }
 
-const relevo = "border border-white/5 bg-linear-to-br from-[#373c47] to-[#262a31] shadow-[8px_10px_20px_rgba(0,0,0,0.5),-5px_-5px_14px_rgba(255,255,255,0.05),inset_1px_1px_1px_rgba(255,255,255,0.08)]";
-const titulo = "text-sm font-semibold text-gray-100";
+const relevo = "border border-[#353B45] bg-[#252930]/95 backdrop-blur-md shadow-[0_6px_18px_rgba(0,0,0,0.35)]";
+const titulo = "text-sm font-semibold text-[#F1F3F5]";
 
 const menu = [
   { nome: "Início", icone: "M3 11l9-8 9 8v10h-6v-6H9v6H3z" },
@@ -53,17 +53,17 @@ function Card(p: { nome: string; legenda: string; valor: number; parte: number; 
     <section className={`flex items-center justify-between gap-3 rounded-3xl p-4 ${relevo}`}>
       <div>
         <p className={titulo}>{p.nome}</p>
-        <p className="mt-1 text-2xl font-semibold">{reais(p.valor)}</p>
+        <p className="mt-1 text-2xl font-bold text-[#F1F3F5]">{reais(p.valor)}</p>
       </div>
       <div className="relative h-20 w-20 shrink-0">
-        <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" style={{ filter: `drop-shadow(0 0 5px ${p.cor})` }}>
-          <circle cx="50" cy="50" r="42" fill="none" stroke="#1d2025" strokeWidth="8" />
+        <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" style={{ filter: `drop-shadow(0 0 3px ${p.cor}66)` }}>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="#353B45" strokeWidth="8" />
           <circle cx="50" cy="50" r="42" fill="none" stroke={p.cor} strokeWidth="8" strokeLinecap="round"
             pathLength="100" strokeDasharray={`${p.parte} 100`} />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-base font-semibold">{p.parte}%</span>
-          <span className="text-[9px] text-gray-300">{p.legenda}</span>
+          <span className="text-[9px] text-[#A5ABB5]">{p.legenda}</span>
         </div>
       </div>
     </section>
@@ -127,11 +127,11 @@ export default function Inicio() {
   const abertos = lista.filter((e) => falta(e) > 0);
 
   return (
-    <div className={`${fonte.className} min-h-dvh bg-[#2c3038]`}>
-      <main className="mx-auto flex max-w-md flex-col gap-4 p-5 pb-28">
+    <div className={`${fonte.className} min-h-dvh w-full overflow-x-hidden bg-[#17191E]`}>
+      <main className="mx-auto flex w-full max-w-md flex-col gap-4 p-5 pb-[calc(7rem+env(safe-area-inset-bottom))]">
         <header className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold text-gray-300">{data}</p>
+            <p className="text-sm font-semibold text-[#A5ABB5]">{data}</p>
             <h1 className="mt-2 text-2xl font-semibold">Olá, <span className="capitalize">{nome}</span></h1>
           </div>
           <button type="button" onClick={sair} aria-label="Sair" className={`rounded-full p-3 ${relevo}`}>
@@ -139,25 +139,25 @@ export default function Inicio() {
           </button>
         </header>
 
-        <Card nome="A receber" legenda="a receber" valor={aReceber} parte={total ? 100 - parte : 0} cor="#ff7a3d" />
-        <Card nome="Recebido" legenda="recebido" valor={recebido} parte={parte} cor="#1ed96b" />
+        <Card nome="A receber" legenda="a receber" valor={aReceber} parte={total ? 100 - parte : 0} cor="#FF702E" />
+        <Card nome="Recebido" legenda="recebido" valor={recebido} parte={parte} cor="#20D68A" />
 
         <div className="grid grid-cols-2 gap-4">
-          <Quadro nome="Vencem amanhã" cor="text-[#ffc266]" numero={abertos.filter((e) => e.proximo_vencimento === amanha).length} />
+          <Quadro nome="Vencem amanhã" cor="text-[#20BFD0]" numero={abertos.filter((e) => e.proximo_vencimento === amanha).length} />
           <Quadro nome="Em atraso" cor="text-[#ff8a8a]" numero={abertos.filter((e) => e.proximo_vencimento < hoje).length} />
         </div>
 
-        <h2 className="mt-1 text-base font-semibold text-gray-100">Próximos vencimentos</h2>
+        <h2 className="mt-1 text-base font-semibold text-[#F1F3F5]">Próximos vencimentos</h2>
         {abertos.map((e) => {
           const s = situacao(e, hoje);
           return (
             <div key={e.id} className={`flex items-center justify-between rounded-2xl p-4 ${relevo}`}>
               <div>
                 <p className="text-sm font-semibold">{e.clientes.nome}</p>
-                <p className="text-xs text-gray-300">{e.proximo_vencimento.split("-").reverse().join("/")}</p>
+                <p className="text-xs text-[#A5ABB5]">{e.proximo_vencimento.split("-").reverse().join("/")}</p>
               </div>
               <div className="flex flex-col items-end gap-1">
-                <p className="text-sm font-semibold text-[#ff8a3d]">{reais(Number(e.valor_parcela))}</p>
+                <p className="text-sm font-bold text-[#FF702E]">{reais(Number(e.valor_parcela))}</p>
                 <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${s.cor}`}>{s.texto}</span>
               </div>
             </div>
@@ -165,18 +165,20 @@ export default function Inicio() {
         })}
       </main>
 
-      <nav className={`fixed inset-x-3 bottom-3 mx-auto flex max-w-md justify-between rounded-3xl p-1.5 ${relevo}`}>
-        {menu.map((item) => (
-          <button key={item.nome} type="button"
-            onClick={() => item.nome !== "Início" && alert("Esta tela vem em uma próxima etapa.")}
-            className={`flex flex-1 flex-col items-center gap-1 rounded-2xl py-2 text-[10px] font-semibold ${
-              item.nome === "Início" ? "text-[#ff8a5c] shadow-[inset_3px_3px_8px_rgba(0,0,0,0.5)]"
-              : item.nome === "Novo" ? "text-[#ff8a5c]" : "text-gray-200"}`}>
-            <Icone d={item.icone} />
-            {item.nome}
-          </button>
-        ))}
-      </nav>
+      <div className="fixed inset-x-0 bottom-[env(safe-area-inset-bottom)] px-5 pb-3">
+        <nav className={`mx-auto grid w-full max-w-[408px] grid-cols-5 rounded-3xl p-1 ${relevo}`}>
+          {menu.map((item) => (
+            <button key={item.nome} type="button"
+              onClick={() => item.nome !== "Início" && alert("Esta tela vem em uma próxima etapa.")}
+              className={`flex min-w-0 flex-col items-center gap-1 rounded-2xl py-2 text-[10px] font-semibold tracking-tight ${
+                item.nome === "Início" ? "bg-[#1E2229] text-[#FF702E]"
+                : item.nome === "Novo" ? "text-[#FF702E]" : "text-[#A5ABB5]"}`}>
+              <Icone d={item.icone} />
+              {item.nome}
+            </button>
+          ))}
+        </nav>
+      </div>
     </div>
   );
 }
