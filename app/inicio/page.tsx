@@ -70,6 +70,15 @@ function Card(p: { nome: string; legenda: string; valor: number; parte: number; 
   );
 }
 
+function Quadro({ nome, numero, cor }: { nome: string; numero: number; cor: string }) {
+  return (
+    <section className={`flex flex-col items-center justify-between gap-2 rounded-2xl p-4 text-center ${relevo}`}>
+      <p className={titulo}>{nome}</p>
+      <p className={`text-2xl font-semibold ${cor}`}>{numero}</p>
+    </section>
+  );
+}
+
 export default function Inicio() {
   const router = useRouter();
   const [lista, setLista] = useState<Emprestimo[] | null>(null);
@@ -134,14 +143,8 @@ export default function Inicio() {
         <Card nome="Recebido" legenda="recebido" valor={recebido} parte={parte} cor="#1ed96b" />
 
         <div className="grid grid-cols-2 gap-4">
-          <section className={`rounded-2xl p-4 ${relevo}`}>
-            <p className={titulo}>Vencem amanhã</p>
-            <p className="mt-1 text-2xl font-semibold text-[#ffc266]">{abertos.filter((e) => e.proximo_vencimento === amanha).length}</p>
-          </section>
-          <section className={`rounded-2xl p-4 ${relevo}`}>
-            <p className={titulo}>Em atraso</p>
-            <p className="mt-1 text-2xl font-semibold text-[#ff8a8a]">{abertos.filter((e) => e.proximo_vencimento < hoje).length}</p>
-          </section>
+          <Quadro nome="Vencem amanhã" cor="text-[#ffc266]" numero={abertos.filter((e) => e.proximo_vencimento === amanha).length} />
+          <Quadro nome="Em atraso" cor="text-[#ff8a8a]" numero={abertos.filter((e) => e.proximo_vencimento < hoje).length} />
         </div>
 
         <h2 className="mt-1 text-base font-semibold text-gray-100">Próximos vencimentos</h2>
@@ -150,4 +153,30 @@ export default function Inicio() {
           return (
             <div key={e.id} className={`flex items-center justify-between rounded-2xl p-4 ${relevo}`}>
               <div>
-                <p className="text-sm font-semibold">{e.clientes.nome}
+                <p className="text-sm font-semibold">{e.clientes.nome}</p>
+                <p className="text-xs text-gray-300">{e.proximo_vencimento.split("-").reverse().join("/")}</p>
+              </div>
+              <div className="flex flex-col items-end gap-1">
+                <p className="text-sm font-semibold text-[#ff8a3d]">{reais(Number(e.valor_parcela))}</p>
+                <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${s.cor}`}>{s.texto}</span>
+              </div>
+            </div>
+          );
+        })}
+      </main>
+
+      <nav className={`fixed inset-x-3 bottom-3 mx-auto flex max-w-md justify-between rounded-3xl p-1.5 ${relevo}`}>
+        {menu.map((item) => (
+          <button key={item.nome} type="button"
+            onClick={() => item.nome !== "Início" && alert("Esta tela vem em uma próxima etapa.")}
+            className={`flex flex-1 flex-col items-center gap-1 rounded-2xl py-2 text-[10px] font-semibold ${
+              item.nome === "Início" ? "text-[#ff8a5c] shadow-[inset_3px_3px_8px_rgba(0,0,0,0.5)]"
+              : item.nome === "Novo" ? "text-[#ff8a5c]" : "text-gray-200"}`}>
+            <Icone d={item.icone} />
+            {item.nome}
+          </button>
+        ))}
+      </nav>
+    </div>
+  );
+}
