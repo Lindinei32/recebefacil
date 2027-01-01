@@ -1,0 +1,7 @@
+package.json
+.gitignore
+postcss.config.mjs
+app/globals.css
+app/layout.tsx
+app/page.tsx
+app/inicio/page.tsx
