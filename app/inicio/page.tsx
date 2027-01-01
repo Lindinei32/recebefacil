@@ -29,7 +29,7 @@ function situacao(e: Emprestimo, hoje: string) {
   return { texto: "A vencer", cor: "bg-yellow-500/15 text-[#ffc266]" };
 }
 
-const relevo = "border border-[#353B45] bg-[#252930]/95 backdrop-blur-md shadow-[0_6px_18px_rgba(0,0,0,0.35)]";
+const relevo = "border border-white/[0.045] bg-[#2a2f35] shadow-[10px_10px_22px_rgba(0,0,0,0.38),-8px_-8px_20px_rgba(255,255,255,0.055)]";
 const titulo = "text-sm font-semibold text-[#F1F3F5]";
 
 const menu = [
@@ -50,14 +50,14 @@ function Icone({ d }: { d: string }) {
 
 function Card(p: { nome: string; legenda: string; valor: number; parte: number; cor: string }) {
   return (
-    <section className={`flex items-center justify-between gap-3 rounded-3xl p-4 ${relevo}`}>
+    <section className={`flex items-center justify-between gap-3 rounded-[28px] p-5 ${relevo}`}>
       <div>
         <p className={titulo}>{p.nome}</p>
         <p className="mt-1 text-2xl font-bold text-[#F1F3F5]">{reais(p.valor)}</p>
       </div>
-      <div className="relative h-20 w-20 shrink-0">
-        <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" style={{ filter: `drop-shadow(0 0 3px ${p.cor}66)` }}>
-          <circle cx="50" cy="50" r="42" fill="none" stroke="#353B45" strokeWidth="8" />
+      <div className="relative h-24 w-24 shrink-0">
+        <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" style={{ filter: `drop-shadow(0 0 7px ${p.cor}99)` }}>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="#22252b" strokeWidth="8" />
           <circle cx="50" cy="50" r="42" fill="none" stroke={p.cor} strokeWidth="8" strokeLinecap="round"
             pathLength="100" strokeDasharray={`${p.parte} 100`} />
         </svg>
@@ -72,7 +72,7 @@ function Card(p: { nome: string; legenda: string; valor: number; parte: number; 
 
 function Quadro({ nome, numero, cor }: { nome: string; numero: number; cor: string }) {
   return (
-    <section className={`flex flex-col items-center justify-between gap-2 rounded-2xl p-4 text-center ${relevo}`}>
+    <section className={`flex flex-col items-center justify-between gap-2 rounded-3xl p-4 text-center ${relevo}`}>
       <p className={titulo}>{nome}</p>
       <p className={`text-2xl font-semibold ${cor}`}>{numero}</p>
     </section>
@@ -127,8 +127,8 @@ export default function Inicio() {
   const abertos = lista.filter((e) => falta(e) > 0);
 
   return (
-    <div className={`${fonte.className} min-h-dvh w-full overflow-x-hidden bg-[#17191E]`}>
-      <main className="mx-auto flex w-full max-w-md flex-col gap-4 p-5 pb-[calc(7rem+env(safe-area-inset-bottom))]">
+    <div className={`${fonte.className} min-h-dvh w-full overflow-x-hidden bg-[#2d313a]`}>
+      <main className="mx-auto flex w-full max-w-md flex-col gap-4 p-5 pb-[calc(8rem+env(safe-area-inset-bottom))]">
         <header className="flex items-center justify-between gap-3">
           <div>
             <p className="text-sm font-semibold text-[#A5ABB5]">{data}</p>
@@ -151,7 +151,7 @@ export default function Inicio() {
         {abertos.map((e) => {
           const s = situacao(e, hoje);
           return (
-            <div key={e.id} className={`flex items-center justify-between rounded-2xl p-4 ${relevo}`}>
+            <div key={e.id} className={`flex items-center justify-between rounded-3xl p-4 ${relevo}`}>
               <div>
                 <p className="text-sm font-semibold">{e.clientes.nome}</p>
                 <p className="text-xs text-[#A5ABB5]">{e.proximo_vencimento.split("-").reverse().join("/")}</p>
@@ -170,10 +170,16 @@ export default function Inicio() {
           {menu.map((item) => (
             <button key={item.nome} type="button"
               onClick={() => item.nome !== "Início" && alert("Esta tela vem em uma próxima etapa.")}
-              className={`flex min-w-0 flex-col items-center gap-1 rounded-2xl py-2 text-[10px] font-semibold tracking-tight ${
-                item.nome === "Início" ? "bg-[#1E2229] text-[#FF702E]"
+              className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl py-2 text-[10px] font-semibold tracking-tight ${
+                item.nome === "Início" ? "text-[#FF702E] shadow-[inset_3px_3px_8px_rgba(0,0,0,0.45)]"
                 : item.nome === "Novo" ? "text-[#FF702E]" : "text-[#A5ABB5]"}`}>
-              <Icone d={item.icone} />
+              {item.nome === "Novo" ? (
+                <span className={`flex h-12 w-12 items-center justify-center rounded-full ${relevo}`}>
+                  <Icone d={item.icone} />
+                </span>
+              ) : (
+                <Icone d={item.icone} />
+              )}
               {item.nome}
             </button>
           ))}
