@@ -4,7 +4,7 @@ body {
   min-height: 100dvh;
   color: #f1f3f5;
   font-family: system-ui, sans-serif;
-  background: #2d313a;
+  background: #242831;
 }
 
 .campo {
@@ -14,10 +14,15 @@ body {
   border-radius: 28px;
   border: 1px solid transparent;
   background: #272a31;
-  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.35), inset -4px -4px 10px rgba(255, 255, 255, 0.045);
+  box-shadow:
+    inset 4px 4px 10px rgba(0, 0, 0, 0.35),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.045);
   outline: none;
 }
-.campo:focus { border-color: #ff702e; }
+
+.campo:focus {
+  border-color: #ff702e;
+}
 
 .botao {
   width: 100%;
@@ -25,12 +30,16 @@ body {
   border-radius: 29px;
   font-weight: 700;
 }
+
 .botao-laranja {
   color: #1d0d05;
   background: #ff702e;
   box-shadow: 0 6px 18px rgba(255, 112, 46, 0.25);
 }
+
 .botao-escuro {
   background: #2a2f35;
-  box-shadow: 6px 6px 16px rgba(0, 0, 0, 0.4), -5px -5px 14px rgba(255, 255, 255, 0.045);
+  box-shadow:
+    6px 6px 16px rgba(0, 0, 0, 0.4),
+    -5px -5px 14px rgba(255, 255, 255, 0.045);
 }
