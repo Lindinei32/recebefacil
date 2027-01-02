@@ -1,45 +1,230 @@
-@import "tailwindcss";
+
+/* ==========================================
+   RECEBEFÁCIL — IDENTIDADE VISUAL GLOBAL
+   ========================================== */
+
+:root {
+  color-scheme: dark;
+
+  --rf-background: #242831;
+  --rf-background-deep: #1c2028;
+
+  --rf-surface: #2c323d;
+  --rf-surface-light: #343b47;
+  --rf-surface-dark: #252b35;
+
+  --rf-primary: #ff702e;
+  --rf-primary-hover: #ff864e;
+  --rf-primary-soft: rgba(255, 112, 46, 0.13);
+
+  --rf-success: #20d68a;
+  --rf-success-soft: rgba(32, 214, 138, 0.12);
+
+  --rf-cyan: #39c9df;
+  --rf-cyan-soft: rgba(57, 201, 223, 0.12);
+
+  --rf-text: #f4f6f9;
+  --rf-text-secondary: #a6afbd;
+  --rf-text-muted: #788394;
+
+  --rf-border: rgba(255, 255, 255, 0.08);
+  --rf-border-hover: rgba(255, 255, 255, 0.15);
+
+  --rf-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  --rf-radius: 16px;
+  --rf-radius-small: 10px;
+
+  --rf-transition: 180ms ease;
+}
+
+/* BASE */
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
 
 body {
-  min-height: 100dvh;
-  color: #f1f3f5;
-  font-family: system-ui, sans-serif;
-  background: #242831;
+  background: var(--rf-background);
+  color: var(--rf-text);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.campo {
+/* FUNDOS */
+
+.rf-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(57, 201, 223, 0.035),
+      transparent 38%
+    ),
+    var(--rf-background);
+  color: var(--rf-text);
+}
+
+.rf-page-content {
   width: 100%;
-  height: 56px;
-  padding: 0 22px;
-  border-radius: 28px;
-  border: 1px solid transparent;
-  background: #272a31;
-  box-shadow:
-    inset 4px 4px 10px rgba(0, 0, 0, 0.35),
-    inset -4px -4px 10px rgba(255, 255, 255, 0.045);
-  outline: none;
+  max-width: 1600px;
+  margin-inline: auto;
 }
 
-.campo:focus {
-  border-color: #ff702e;
+/* PAINÉIS E CARDS */
+
+.rf-panel,
+.rf-card {
+  background: linear-gradient(
+    145deg,
+    var(--rf-surface-light),
+    var(--rf-surface-dark)
+  );
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius);
+  box-shadow: var(--rf-shadow);
+  transition: border-color var(--rf-transition),
+              transform var(--rf-transition);
 }
 
-.botao {
-  width: 100%;
-  height: 58px;
-  border-radius: 29px;
+.rf-card:hover {
+  border-color: var(--rf-border-hover);
+}
+
+.rf-card-interactive:hover {
+  transform: translateY(-2px);
+}
+
+/* SUPERFÍCIES SECUNDÁRIAS */
+
+.rf-surface {
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius-small);
+}
+
+/* TEXTOS */
+
+.rf-text {
+  color: var(--rf-text);
+}
+
+.rf-text-secondary {
+  color: var(--rf-text-secondary);
+}
+
+.rf-text-muted {
+  color: var(--rf-text-muted);
+}
+
+.rf-value {
+  color: var(--rf-primary);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
-.botao-laranja {
-  color: #1d0d05;
-  background: #ff702e;
-  box-shadow: 0 6px 18px rgba(255, 112, 46, 0.25);
+.rf-positive {
+  color: var(--rf-success);
 }
 
-.botao-escuro {
-  background: #2a2f35;
-  box-shadow:
-    6px 6px 16px rgba(0, 0, 0, 0.4),
-    -5px -5px 14px rgba(255, 255, 255, 0.045);
+.rf-info {
+  color: var(--rf-cyan);
+}
+
+/* BOTÕES */
+
+.rf-button-primary {
+  background: var(--rf-primary);
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: var(--rf-radius-small);
+  font-weight: 600;
+  transition: var(--rf-transition);
+}
+
+.rf-button-primary:hover {
+  background: var(--rf-primary-hover);
+}
+
+.rf-button-secondary {
+  background: var(--rf-surface-light);
+  color: var(--rf-text);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius-small);
+  transition: var(--rf-transition);
+}
+
+/* CAMPOS */
+
+.rf-input {
+  width: 100%;
+  background: var(--rf-background-deep);
+  color: var(--rf-text);
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius-small);
+  outline: none;
+  transition: var(--rf-transition);
+}
+
+.rf-input::placeholder {
+  color: var(--rf-text-muted);
+}
+
+.rf-input:focus {
+  border-color: var(--rf-primary);
+  box-shadow: 0 0 0 3px var(--rf-primary-soft);
+}
+
+/* DIVISORES */
+
+.rf-divider {
+  border-color: var(--rf-border);
+}
+
+/* ESTADOS */
+
+.rf-success-surface {
+  background: var(--rf-success-soft);
+  border: 1px solid rgba(32, 214, 138, 0.2);
+}
+
+.rf-info-surface {
+  background: var(--rf-cyan-soft);
+  border: 1px solid rgba(57, 201, 223, 0.2);
+}
+
+.rf-warning-surface {
+  background: var(--rf-primary-soft);
+  border: 1px solid rgba(255, 112, 46, 0.2);
+}
+
+/* SCROLLBAR */
+
+* {
+  scrollbar-color: #48515f var(--rf-background-deep);
+  scrollbar-width: thin;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+  .rf-page-content {
+    padding-inline: 14px;
+  }
+
+  .rf-card,
+  .rf-panel {
+    border-radius: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
